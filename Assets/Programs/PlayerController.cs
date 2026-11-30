@@ -751,7 +751,7 @@ public class PlayerController : MonoBehaviour
         
         if (transform.parent != parent)
         {
-            transform.Translate(transform.parent.GetComponent<Rigidbody2D>().linearVelocity * Time.deltaTime);
+            transform.Translate(new Vector3(transform.parent.GetComponent<Rigidbody2D>().linearVelocity.x * Time.deltaTime, 0, 0));
             rb.linearVelocity *= new Vector2(0.9f, 0.9f);
         }
         // move via forces if movement has been requested

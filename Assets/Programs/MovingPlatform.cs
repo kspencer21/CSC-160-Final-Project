@@ -4,13 +4,13 @@ using System;
 
 public class MovingPlatform : MonoBehaviour
 {   
-    private static Rigidbody2D rb;
+    private Rigidbody2D rb;
 
     [SerializeField] public Vector2 radius = new Vector2(4f, 0f); // The x and y radii of the platform's motion
     [SerializeField] public float period = 4f; // How long the platform takes to get back to its original position (moving in the same direction) in seconds
     [SerializeField] public MovementType type = MovementType.LINEAR;
 
-    private static float ticker = 0f;
+    private float ticker = 0f;
 
     public Vector2 acceleration;
     private Vector2 lastVelocity;
