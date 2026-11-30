@@ -753,6 +753,7 @@ public class PlayerController : MonoBehaviour
         {
             transform.Translate(new Vector3(transform.parent.GetComponent<Rigidbody2D>().linearVelocity.x * Time.deltaTime, 0, 0));
             rb.linearVelocity *= new Vector2(0.9f, 0.9f);
+            print(transform.parent.GetComponent<Rigidbody2D>().linearVelocity.x);
         }
         // move via forces if movement has been requested
         if (moveRequest) 
@@ -784,7 +785,7 @@ public class PlayerController : MonoBehaviour
         
 
         // debug
-        // print(isOnGround);
+        print(transform.parent);
 
     }
 
@@ -817,7 +818,7 @@ public class PlayerController : MonoBehaviour
                 startClimb();
             }
 
-            if (collision.gameObject.CompareTag(Tag.movingPlatform))
+            if (i.normal == new Vector2(0, 1) && collision.gameObject.CompareTag(Tag.movingPlatform))
             {
                 transform.SetParent(collision.transform);
             }
@@ -842,6 +843,17 @@ public class PlayerController : MonoBehaviour
                     isOnGround = true;
                     doubleJumpAvailable = true;
                     canStartClimbing = true;
+                }
+            }
+        }
+
+        if (transform.parent != parent)
+        {
+            foreach (ContactPoint2D i in collision.contacts)
+            {
+                if (i.normal == new Vector2(0, 1) && collision.gameObject.CompareTag(Tag.movingPlatform))
+                {
+                    transform.SetParent(collision.transform);
                 }
             }
         }
@@ -883,7 +895,7 @@ public class PlayerController : MonoBehaviour
             isOnGround = false;
         }
 
-        if (collision.gameObject.CompareTag(Tag.movingPlatform))
+        if (transform.parent == collision.transform)
         {
             transform.SetParent(parent);
         }
