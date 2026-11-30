@@ -231,6 +231,21 @@ public class PlayerController : MonoBehaviour
             PounceTimer-=Time.deltaTime;
         }
 
+        if (isClimbing)
+        {
+            SetAnimation("Climbing");
+
+            if(!mov.right&&!mov.left)
+            {
+                animator.speed=0f;
+            }
+            else
+            {
+                animator.speed=1f;
+            }
+            return;
+        }
+
         if(PounceTimer<=0f && isOnGround && rb.linearVelocityY <= 0.01f)
         {
             IsPouncing=false;
@@ -285,7 +300,7 @@ public class PlayerController : MonoBehaviour
             {
                 SetAnimation("Jumping");
             }
-            else
+            else if (rb.linearVelocityY < -0.1f)
             {
                 SetAnimation("Falling");
             }
@@ -296,10 +311,10 @@ public class PlayerController : MonoBehaviour
 
     void Flip()
     {
+
         Vector3 scale= transform.localScale;
         scale.x*=-1;
         transform.localScale=scale;
-
     }
 
 
@@ -308,6 +323,12 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     void updateFacing()
     {
+
+        if (isClimbing)
+        {
+            return;
+        }
+
         // update facing based on inputs
         if (mov.left && !mov.right && facing != Direction1D.LEFT)
         {
@@ -570,7 +591,6 @@ public class PlayerController : MonoBehaviour
         climbTicker = 0f;
         climbingFacing = facingStrict;
 
-        transform.rotation = Quaternion.Euler(0, 0, 90 * (int)climbingFacing);
         transform.Translate((int)climbingFacing * Math.Abs(rend.bounds.size.x - rend.bounds.size.y) / 2, Math.Abs(rend.bounds.size.x - rend.bounds.size.y) / 2, 0, Space.World);
 
         rb.gravityScale = 0f;
