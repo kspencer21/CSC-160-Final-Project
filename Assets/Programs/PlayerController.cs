@@ -590,8 +590,10 @@ public class PlayerController : MonoBehaviour
     {
         climbTicker = 0f;
         climbingFacing = facingStrict;
-
+        
+        transform.rotation = Quaternion.Euler(0, 0, 90 * (int)climbingFacing);
         transform.Translate((int)climbingFacing * Math.Abs(rend.bounds.size.x - rend.bounds.size.y) / 2, Math.Abs(rend.bounds.size.x - rend.bounds.size.y) / 2, 0, Space.World);
+
 
         rb.gravityScale = 0f;
 

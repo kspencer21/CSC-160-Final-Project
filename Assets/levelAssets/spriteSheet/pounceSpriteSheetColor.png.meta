@@ -1,0 +1,325 @@
+fileFormatVersion: 2
+guid: 575173a56f88e6741b4949c7ed907b29
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4260742994373764621
+    second: pounceSpriteSheetColor_0
+  - first:
+      213: 1960267515927800148
+    second: pounceSpriteSheetColor_1
+  - first:
+      213: 6277884346843994686
+    second: pounceSpriteSheetColor_2
+  - first:
+      213: 7967390825457719379
+    second: pounceSpriteSheetColor_3
+  - first:
+      213: -5988748739996968039
+    second: pounceSpriteSheetColor_4
+  - first:
+      213: -7302044804030133119
+    second: pounceSpriteSheetColor_5
+  - first:
+      213: 2726692545223166937
+    second: pounceSpriteSheetColor_6
+  - first:
+      213: -9124413348075005560
+    second: pounceSpriteSheetColor_7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 290
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pounceSpriteSheetColor_0
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 1805
+        width: 1261
+        height: 613
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d06e1e2dd23312b30800000000000000
+      internalID: 4260742994373764621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pounceSpriteSheetColor_1
+      rect:
+        serializedVersion: 2
+        x: 1597
+        y: 1806
+        width: 1316
+        height: 836
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4592d977be4443b10800000000000000
+      internalID: 1960267515927800148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pounceSpriteSheetColor_2
+      rect:
+        serializedVersion: 2
+        x: 3036
+        y: 1897
+        width: 1394
+        height: 747
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3a1f924d868f1750800000000000000
+      internalID: 6277884346843994686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pounceSpriteSheetColor_3
+      rect:
+        serializedVersion: 2
+        x: 4537
+        y: 1970
+        width: 1398
+        height: 653
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3581d122ebbd19e60800000000000000
+      internalID: 7967390825457719379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pounceSpriteSheetColor_4
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 486
+        width: 1355
+        height: 600
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99b996f20c0b3eca0800000000000000
+      internalID: -5988748739996968039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pounceSpriteSheetColor_5
+      rect:
+        serializedVersion: 2
+        x: 1583
+        y: 455
+        width: 1286
+        height: 603
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18c0cc940fce9aa90800000000000000
+      internalID: -7302044804030133119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pounceSpriteSheetColor_6
+      rect:
+        serializedVersion: 2
+        x: 3152
+        y: 391
+        width: 1141
+        height: 706
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9db8bb95c6827d520800000000000000
+      internalID: 2726692545223166937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pounceSpriteSheetColor_7
+      rect:
+        serializedVersion: 2
+        x: 4783
+        y: 307
+        width: 947
+        height: 813
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 889182437629f5180800000000000000
+      internalID: -9124413348075005560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 76d26f82a04f9f7489b25e6255e5ddc9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      pounceSpriteSheetColor_0: 4260742994373764621
+      pounceSpriteSheetColor_1: 1960267515927800148
+      pounceSpriteSheetColor_2: 6277884346843994686
+      pounceSpriteSheetColor_3: 7967390825457719379
+      pounceSpriteSheetColor_4: -5988748739996968039
+      pounceSpriteSheetColor_5: -7302044804030133119
+      pounceSpriteSheetColor_6: 2726692545223166937
+      pounceSpriteSheetColor_7: -9124413348075005560
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
