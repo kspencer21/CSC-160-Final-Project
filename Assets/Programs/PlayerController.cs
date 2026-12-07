@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 using System;
+using Unity.VisualScripting;
+using UnityEngine.Rendering;
+
 
 public class PlayerController : MonoBehaviour
 {
@@ -30,6 +33,7 @@ public class PlayerController : MonoBehaviour
 
     private const float infinity = 1048576f; // an arbitrarily large number (equal to 2^20) representing an absence of an upper bound (used in serialized field bounds)
 
+
     private string currentAnimation;
     private bool IsPouncing;
     // serialized variables (can be modified in the editor)
@@ -48,6 +52,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] public float speedLimitCrawl = 3f;
 
     [SerializeField] public Animator animator;
+
+    
 
     // serialized field bounds
     private Bounds<Vector2> jumpForceBounds = new Bounds<Vector2>
@@ -776,6 +782,8 @@ public class PlayerController : MonoBehaviour
 
         // ensure serialized fields are in reasonable bounds
         bindFields();
+
+        
     }
 
     /// <summary>
@@ -904,6 +912,9 @@ public class PlayerController : MonoBehaviour
             // apply sprint speed limit, if sprint is implemented
         }
         UpdateAnimation();
+
+        
+
 
 
 
