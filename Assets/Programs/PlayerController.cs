@@ -15,21 +15,13 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D rb;
     private Collider2D collider;
     private Renderer rend;
+    private Transform parent;
 
-    // layer masks
-    private int groundLayer;
-
-    // tags
-    private int groundTag;
-    private int climbableTag;
-    
     // constants
     private const float maxHold = 0.6f; // number of seconds that the player must hold crouch before pouncing for currentJumpForce = pounceForce
     private const float minHold = 0.1f; // number of seconds the player must hold a jump key for currentJumpForce to begin changing to average of jumpForce and pounceForce
     private const float climbTime = 1.5f; // amount of time in seconds that a player can climb
-    private const float climbCooldown = 0.1f; // amount of time in seconds after stopping climbing that the player can climb again
     private const float jumpCooldown = 0.4f; // amount of time in seconds after jumping that a player can jump again
-    private const float limitNullifierLength = 0.5f; // amount of time in seconds that limitSpeedX() is ignored after a pounce
 
     private const float infinity = 1048576f; // an arbitrarily large number (equal to 2^20) representing an absence of an upper bound (used in serialized field bounds)
 
@@ -127,7 +119,8 @@ public class PlayerController : MonoBehaviour
     private bool isClimbing = false;
     private bool doubleJumpAvailable = false;
     private bool canStartClimbing = false;
-    private float gravity;
+    private bool speedLimitActive = true;
+    private float gravity = 4.5f;
 
     // Update() and FixedUpdate() interactions
     private bool jumpRequest = false;
@@ -137,7 +130,6 @@ public class PlayerController : MonoBehaviour
     // tickers and counters
     private float pounceTicker = 0f; // amount of time in seconds that a pounce has been charged
     private float jumpTicker = jumpCooldown; // amount of time in seconds after the last jump
-    private float limitNullifier = limitNullifierLength; // amount of time after a pounce. Used to nullify the limitSpeedX() method and enable longer pounces
     private float climbTicker = 0f;
 
     // relative values
@@ -446,7 +438,7 @@ public class PlayerController : MonoBehaviour
     /// </remarks>
     void limitSpeedX(float velocity, float speed, float limit)
     {
-        if ((Math.Abs(velocity + ((int)facingStrict * speed)) > limit) && (limitNullifier > limitNullifierLength))
+        if ((Math.Abs(velocity + ((int)facingStrict * speed)) > limit) && speedLimitActive)
         {
             rb.linearVelocity = new Vector2((int)facingStrict * (limit - speed), rb.linearVelocity.y);
         }
@@ -485,7 +477,8 @@ public class PlayerController : MonoBehaviour
             currentJumpForce.y = pounceForce.y;
 
             // reset the speed limit nullifier ticker
-            limitNullifier = 0;
+            // limitNullifier = 0;
+            speedLimitActive = false;
         } else if (t <= minHold)
         {
             // set the jump force to jumpForce
@@ -502,7 +495,8 @@ public class PlayerController : MonoBehaviour
             currentJumpForce.y = pounceForce.y;
 
             // reset the speed limit nullifier ticker
-            limitNullifier = 0; 
+            // limitNullifier = 0; 
+            speedLimitActive = false;
         }
     }
 
@@ -549,7 +543,8 @@ public class PlayerController : MonoBehaviour
 
         // jump
         // rb.AddForce(new Vector3(((int)facingStrict * currentJumpForce.x) + ((int)facing * addMovingJumpBoost()), currentJumpForce.y, 0), ForceMode2D.Impulse);
-        rb.linearVelocity = new Vector3(((int)facingStrict * currentJumpForce.x) + ((int)facing * addMovingJumpBoost()) + rb.linearVelocity.x, currentJumpForce.y, 0);
+        rb.linearVelocity = new Vector3(rb.linearVelocity.x, currentJumpForce.y, 0);
+        rb.AddForce(new Vector3(((int)facingStrict * currentJumpForce.x) + ((int)facing * addMovingJumpBoost()) + rb.linearVelocity.x, 0, 0), ForceMode2D.Impulse);
         
         // reset the pounceTicker
         pounceTicker = 0;
@@ -594,9 +589,13 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     void startClimb()
     {
+        isClimbing = true;
+
         climbTicker = 0f;
-        climbingFacing = facingStrict;
-        
+        if (mov.right) { climbingFacing = Direction1D.RIGHT; }
+        else if (mov.left) { climbingFacing = Direction1D.LEFT; }
+        else { climbingFacing = facingStrict; }
+
         transform.rotation = Quaternion.Euler(0, 0, 90 * (int)climbingFacing);
         transform.Translate((int)climbingFacing * Math.Abs(rend.bounds.size.x - rend.bounds.size.y) / 2, Math.Abs(rend.bounds.size.x - rend.bounds.size.y) / 2, 0, Space.World);
 
@@ -748,7 +747,7 @@ public class PlayerController : MonoBehaviour
         if (
             (normal == new Vector2(1, 0) || normal == new Vector2(-1, 0)) && 
             collider.IsTouchingLayers(Mask.ground) && 
-            collision.gameObject.CompareTag("Climbable"))
+            collision.gameObject.CompareTag(Tag.climbable))
         {
             return true;
         } else
@@ -770,10 +769,11 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     void Start()
     {
-        // define component variables
+        // define component and object variables
         rb = GetComponent<Rigidbody2D>();
         collider = GetComponent<Collider2D>();
         rend = GetComponent<Renderer>();
+        parent = transform.parent;
 
         // set initial relative values
         lastPos = transform.position;
@@ -804,7 +804,7 @@ public class PlayerController : MonoBehaviour
 
         // update tikers
         jumpTicker += Time.deltaTime;
-        limitNullifier += Time.deltaTime;
+        // limitNullifier += Time.deltaTime;
         climbTicker += Time.deltaTime;
 
         // determine which way the player is facing
@@ -832,10 +832,11 @@ public class PlayerController : MonoBehaviour
         chargePounce(); 
         if (mov.jump && isOnGround && (jumpTicker >= jumpCooldown)) 
         {
+            // normal jump
             jumpRequest = true;
-            
-        } else if ((Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)) && doubleJumpAvailable)
+        } else if ((Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.Mouse0)) && doubleJumpAvailable)
         {
+            // double jump
             jumpRequest = true;
             doubleJumpAvailable = false;
             
@@ -847,7 +848,7 @@ public class PlayerController : MonoBehaviour
             if (mov.crouch || climbTicker > climbTime)
             {
                 endClimb();
-            } else if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
+            } else if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.Mouse0))
             {
                 wallJumpRequest = true;
             }
@@ -855,8 +856,7 @@ public class PlayerController : MonoBehaviour
 
 
         // debug
-        // print(canStartClimbing);
-
+        // print(isOnGround);
 
         // prepare for next tick
         currentVelocity.x = 0;
@@ -893,12 +893,26 @@ public class PlayerController : MonoBehaviour
             wallJumpRequest = false;
         }
         
+        if (transform.parent != parent)
+        {
+            transform.Translate(transform.parent.GetComponent<Rigidbody2D>().linearVelocity * Time.deltaTime);
+            rb.linearVelocity *= new Vector2(0.9f, 0.9f);
+        }
         // move via forces if movement has been requested
         if (moveRequest) 
         {
             moveForce(speedForce);
             moveRequest = false;
         }
+        // else
+        // {
+        //     if (moveRequest)
+        //     {
+        //         moveForce(speedForce + transform.parent.GetComponent<Rigidbody2D>().linearVelocity);
+        //         print(transform.parent.GetComponent<Rigidbody2D>().linearVelocity);
+        //         moveRequest = false;
+        //     }
+        // }
 
         // apply speed limit
         if (!mov.crouch && !mov.sprint)
@@ -919,7 +933,8 @@ public class PlayerController : MonoBehaviour
 
 
         // debug
-        // print(velocityVector.x + (int)facingStrict * walkSpeed.x);
+        // print(isOnGround);
+
     }
 
     /// <summary>
@@ -948,10 +963,17 @@ public class PlayerController : MonoBehaviour
             if (isCollidingClimbable(i.normal, collision) && !isClimbing && canStartClimbing)
             {
                 // the player is climbing
-                isClimbing = true;
                 startClimb();
             }
+
+            if (collision.gameObject.CompareTag(Tag.movingPlatform))
+            {
+                transform.SetParent(collision.transform);
+            }
         }
+
+        // ensure that the speed limits are being applied
+        speedLimitActive = true;
     }
 
     /// <summary>
@@ -964,7 +986,7 @@ public class PlayerController : MonoBehaviour
             foreach (ContactPoint2D i in collision.contacts) // check every object that the player is in contact with
             {
                 // the player is on the ground if any of the colliding objects is a ground object that is directly beneath the player
-                if (isCollidingGround(i.normal))
+                if (isCollidingGround(i.normal) && jumpTicker > jumpCooldown)
                 {
                     isOnGround = true;
                     doubleJumpAvailable = true;
@@ -977,13 +999,15 @@ public class PlayerController : MonoBehaviour
         {
             foreach(ContactPoint2D i in collision.contacts)
             {
-                if (isCollidingClimbable(i.normal, collision) && canStartClimbing)
+                if 
+                (
+                    isCollidingClimbable(i.normal, collision) && 
+                    canStartClimbing && 
+                    ((i.normal.x == -1 && mov.right) || 
+                    (i.normal.x == 1 && mov.left))
+                )
                 {
-                    if ((i.normal.x == -1 && mov.right) || (i.normal.x == 1 && mov.left))
-                    {
-                        isClimbing = true;
-                        startClimb();
-                    }
+                    startClimb();
                 }
             }
         }
@@ -995,7 +1019,23 @@ public class PlayerController : MonoBehaviour
     /// <param name="collision"></param>
     void OnCollisionExit2D(Collision2D collision)
     {
-        isOnGround = false; // if the player is not in contact with any collisions (i.e. just stopped colliding with anything), they must be in the air
+        if (!collider.IsTouchingLayers(Mask.ground))
+        {
+            // foreach(ContactPoint2D i in collision.contacts)
+            // {
+            //     if (i.normal == new Vector2(0, 1))
+            //     {
+            //         isOnGround = false;
+            //     }
+            // }
+
+            isOnGround = false;
+        }
+
+        if (collision.gameObject.CompareTag(Tag.movingPlatform))
+        {
+            transform.SetParent(parent);
+        }
     }
 
 
@@ -1078,6 +1118,7 @@ public class PlayerController : MonoBehaviour
     {
         public static string ground = "Ground";
         public static string climbable = "Climbable";
+        public static string movingPlatform = "Moving Platform";
     }
 
     /// <summary>
