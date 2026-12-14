@@ -3,10 +3,17 @@ using UnityEngine.UIElements;
 using System;
 using Unity.VisualScripting;
 using UnityEngine.Rendering;
+using Random = UnityEngine.Random;
+
 
 
 public class PlayerController : MonoBehaviour
 {
+    AudioManager audioManager;
+    void Awake()
+    {
+        audioManager=GameObject.FindGameObjectWithTag("Audio").GetComponent<AudioManager>();
+    }
     // ===========================================================================================================================================
     // ========== VARIABLES ======================================================================================================================
     // ===========================================================================================================================================
@@ -221,6 +228,11 @@ public class PlayerController : MonoBehaviour
       
     }
 
+    public void PlayWalkCLip()
+    {
+        audioManager.SFXPlay(audioManager.walking);
+    }
+
     private float PounceTimer;
 
     void UpdateAnimation()
@@ -285,6 +297,7 @@ public class PlayerController : MonoBehaviour
             else if (mov.left || mov.right) 
             {
                 SetAnimation("Walk");
+                
             }
             else 
             {

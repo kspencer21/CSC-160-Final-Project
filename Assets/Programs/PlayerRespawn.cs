@@ -3,10 +3,18 @@ using UnityEngine.UIElements;
 using System;
 using Unity.VisualScripting;
 using UnityEngine.Rendering;
+using Random = UnityEngine.Random;
+
+
 
 public class PlayerRespawn : MonoBehaviour
 {
 
+    AudioManager audioManager;
+    void Awake()
+    {
+        audioManager=GameObject.FindGameObjectWithTag("Audio").GetComponent<AudioManager>();
+    }
     private Transform currentCheckPoint;
     private Vector3 startPosition;
     public GameObject container;
@@ -26,6 +34,7 @@ public class PlayerRespawn : MonoBehaviour
         {
             transform.position=startPosition;
         }
+        audioManager.SFXPlay(audioManager.click);
 
 
     }
@@ -39,6 +48,8 @@ public class PlayerRespawn : MonoBehaviour
             container.SetActive(false);
         }
 
+        audioManager.SFXPlay(audioManager.click);
+
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -46,6 +57,10 @@ public class PlayerRespawn : MonoBehaviour
         {
             currentCheckPoint=collision.transform;
             collision.enabled=false;
+            float clickPitch = Random.Range(1.5f, 1.7f);
+            audioManager.SFXPlay(audioManager.checkPoint, clickPitch);
         }
     }
+
+
 }

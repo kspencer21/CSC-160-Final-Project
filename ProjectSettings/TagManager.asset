@@ -9,6 +9,7 @@ TagManager:
   - Climbable
   - Moving Platform
   - Win
+  - Audio
   layers:
   - Default
   - TransparentFX
