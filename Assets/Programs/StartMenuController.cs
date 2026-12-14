@@ -9,6 +9,12 @@ public class StartMenuController : MonoBehaviour
 
     }
 
+
+    public void OnControlClick()
+    {
+        SceneManager.LoadScene("ControlPage");
+
+    }
     public void OnExitClick()
     {
         #if UNITY_EDITOR
