@@ -9,6 +9,8 @@ public class PlayerRespawn : MonoBehaviour
 
     private Transform currentCheckPoint;
     private Vector3 startPosition;
+    public GameObject container;
+
     public void Start()
     {
         startPosition=transform.position;
@@ -24,10 +26,20 @@ public class PlayerRespawn : MonoBehaviour
         {
             transform.position=startPosition;
         }
-        
+
 
     }
 
+    public void RestartFromStart()
+    {
+       transform.position = startPosition;
+            
+        if (container.activeSelf)
+        {
+            container.SetActive(false);
+        }
+
+    }
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.transform.tag == "Respawn")

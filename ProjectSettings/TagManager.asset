@@ -8,6 +8,7 @@ TagManager:
   - Ground
   - Climbable
   - Moving Platform
+  - Win
   layers:
   - Default
   - TransparentFX
