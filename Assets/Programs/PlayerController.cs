@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 using System;
+using Unity.VisualScripting;
+using UnityEngine.Rendering;
+
 
 public class PlayerController : MonoBehaviour
 {
@@ -22,6 +25,9 @@ public class PlayerController : MonoBehaviour
 
     private const float infinity = 1048576f; // an arbitrarily large number (equal to 2^20) representing an absence of an upper bound (used in serialized field bounds)
 
+
+    private string currentAnimation;
+    private bool IsPouncing;
     // serialized variables (can be modified in the editor)
     [SerializeField] public Vector2 jumpForce = new Vector2(0f, 18f); // the amount of force to be applied to the player when they jump
     [SerializeField] public Vector2 pounceForce = new Vector2(18f, 10f); // the amount of force to be applied to the player after a fully charged pounce
@@ -36,6 +42,10 @@ public class PlayerController : MonoBehaviour
     [SerializeField] public float airTranslationFactor = 0.8f; // how much to multiply the crawlSpeed by when in air
     [SerializeField] public float speedLimitWalk = 7f; // how far the player can move in a second when walking
     [SerializeField] public float speedLimitCrawl = 3f;
+
+    [SerializeField] public Animator animator;
+
+    
 
     // serialized field bounds
     private Bounds<Vector2> jumpForceBounds = new Bounds<Vector2>
@@ -150,9 +160,11 @@ public class PlayerController : MonoBehaviour
         if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.Mouse0)) 
         {
             mov.jump = true;
+            
         } else 
         {
             mov.jump = false;
+            
         }
 
         // listen for crouch-related keys down
@@ -178,50 +190,177 @@ public class PlayerController : MonoBehaviour
         if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))
         {
             mov.left = true;
+            
         } else 
         {
             mov.left = false;
+            
         }
         
         // listen for right-movement-related keys down
         if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow))
         {
             mov.right = true;
+            
         } else 
         {
             mov.right = false;
+           
         }
     }
+
+    /// <summary>
+    /// Setting animation according to movement
+    /// </summary>
+
+    void SetAnimation(string newAnimation)
+    {
+        if (newAnimation==currentAnimation) return;
+        animator.Play(newAnimation);
+        currentAnimation=newAnimation;
+      
+    }
+
+    private float PounceTimer;
+
+    void UpdateAnimation()
+    {
+        if(PounceTimer>0f){
+            PounceTimer-=Time.deltaTime;
+        }
+
+        if (isClimbing)
+        {
+            SetAnimation("Climbing");
+
+            if(!mov.right&&!mov.left)
+            {
+                animator.speed=0f;
+            }
+            else
+            {
+                animator.speed=1f;
+            }
+            return;
+        }
+
+        if(PounceTimer<=0f && isOnGround && rb.linearVelocityY <= 0.01f)
+        {
+            IsPouncing=false;
+        }
+
+        if (isOnGround && mov.jump)
+        {
+            if (mov.crouch)
+            {
+                IsPouncing=true;
+            }
+            else
+            {
+                IsPouncing=false;
+            }
+        }
+
+        if (IsPouncing)
+        {
+            SetAnimation("Pouncing");
+        }
+        else if (isOnGround)
+        {
+
+            if (mov.crouch)
+            {
+                if(mov.left || mov.right)
+                {
+                    SetAnimation("Crouch");
+                }
+                else
+                {
+                    SetAnimation("Wiggle");
+                }
+            }
+            else if (mov.jump){
+                SetAnimation("Jumping");
+            }
+            else if (mov.left || mov.right) 
+            {
+                SetAnimation("Walk");
+            }
+            else 
+            {
+                SetAnimation("Idle");
+            }
+
+        }
+        else
+        {
+            if (rb.linearVelocityY > 0.1f)
+            {
+                SetAnimation("Jumping");
+            }
+            else if (rb.linearVelocityY < -0.1f)
+            {
+                SetAnimation("Falling");
+            }
+        }
+
+
+    }
+
+    void Flip()
+    {
+
+        Vector3 scale= transform.localScale;
+        scale.x*=-1;
+        transform.localScale=scale;
+    }
+
 
     /// <summary>
     /// Update the facing variable based on the left/right movement keys that are pressed.
     /// </summary>
     void updateFacing()
     {
+
+        if (isClimbing)
+        {
+            return;
+        }
+
         // update facing based on inputs
-        if (mov.left && !mov.right)
+        if (mov.left && !mov.right && facing != Direction1D.LEFT)
         {
             facing = Direction1D.LEFT;
-        } else if (mov.right && !mov.left)
+            Flip();
+            
+            
+        } else if (mov.right && !mov.left && facing != Direction1D.RIGHT)
         {
             facing = Direction1D.RIGHT;
+            Flip();
+            
         } else
         {
             // facing = Direction1D.NULL;
         }
 
+
         // update facingStrict based on player's velocity direction
         if (velocityVector.x > 0)
         {
             facingStrict = Direction1D.RIGHT;
+            
         } else if (velocityVector.x < 0)
         {
             facingStrict = Direction1D.LEFT;
+            
         } else
         {
             // facingStrict = Direction1D.NULL;
         }
+
     }
+
 
     /// <summary>
     /// Update player velocity based on keypresses.
@@ -385,6 +524,7 @@ public class PlayerController : MonoBehaviour
             {
                 // update pounceTicker based on how much time has passed
                 pounceTicker += Time.deltaTime;
+                
             }
         } else
         {
@@ -458,6 +598,7 @@ public class PlayerController : MonoBehaviour
 
         transform.rotation = Quaternion.Euler(0, 0, 90 * (int)climbingFacing);
         transform.Translate((int)climbingFacing * Math.Abs(rend.bounds.size.x - rend.bounds.size.y) / 2, Math.Abs(rend.bounds.size.x - rend.bounds.size.y) / 2, 0, Space.World);
+
 
         rb.gravityScale = 0f;
 
@@ -641,6 +782,8 @@ public class PlayerController : MonoBehaviour
 
         // ensure serialized fields are in reasonable bounds
         bindFields();
+
+        
     }
 
     /// <summary>
@@ -696,6 +839,7 @@ public class PlayerController : MonoBehaviour
             // double jump
             jumpRequest = true;
             doubleJumpAvailable = false;
+            
         }
 
         // climb mechanics
@@ -732,7 +876,7 @@ public class PlayerController : MonoBehaviour
     {
         // update velocityVector
         velocityVector = rb.linearVelocity; // this does not account for non-rigidbody-based movement
-
+        
         // jump if a jump has been requested
         if (jumpRequest)
         {
@@ -782,7 +926,12 @@ public class PlayerController : MonoBehaviour
         {
             // apply sprint speed limit, if sprint is implemented
         }
+        UpdateAnimation();
+
         
+
+
+
 
         // debug
         print(transform.parent);
