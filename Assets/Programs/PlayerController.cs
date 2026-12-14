@@ -3,6 +3,7 @@ using UnityEngine.UIElements;
 using System;
 using Unity.VisualScripting;
 using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
 
 
 public class PlayerController : MonoBehaviour
@@ -16,6 +17,7 @@ public class PlayerController : MonoBehaviour
     private Collider2D collider;
     private Renderer rend;
     private Transform parent;
+    private Vector2 startPos;
 
     // constants
     private const float maxHold = 0.6f; // number of seconds that the player must hold crouch before pouncing for currentJumpForce = pounceForce
@@ -440,7 +442,9 @@ public class PlayerController : MonoBehaviour
     {
         if ((Math.Abs(velocity + ((int)facingStrict * speed)) > limit) && speedLimitActive)
         {
+            print("A: " + (velocity + (int)facingStrict * speed));
             rb.linearVelocity = new Vector2((int)facingStrict * (limit - speed), rb.linearVelocity.y);
+            print("B: " + (velocity + (int)facingStrict * speed));
         }
     }
 
@@ -756,6 +760,17 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    void endBuild()
+    {
+        Application.Quit();
+    }
+
+    void restart()
+    {
+        SceneManager.LoadScene("StartScreen");
+        // transform.position = startPos;
+    }
+
 
 
 
@@ -774,6 +789,7 @@ public class PlayerController : MonoBehaviour
         collider = GetComponent<Collider2D>();
         rend = GetComponent<Renderer>();
         parent = transform.parent;
+        startPos = transform.position;
 
         // set initial relative values
         lastPos = transform.position;
@@ -796,6 +812,11 @@ public class PlayerController : MonoBehaviour
     /// </remarks>
     void Update()
     {        
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            restart();
+        }
+
         // prepare relative variables (e.g. currentPos (corresponding to lastPos))
         currentPos = transform.position;
 
@@ -897,7 +918,7 @@ public class PlayerController : MonoBehaviour
         {
             transform.Translate(new Vector3(transform.parent.GetComponent<Rigidbody2D>().linearVelocity.x * Time.deltaTime, 0, 0));
             rb.linearVelocity *= new Vector2(0.9f, 0.9f);
-            print(transform.parent.GetComponent<Rigidbody2D>().linearVelocity.x);
+            // print(transform.parent.GetComponent<Rigidbody2D>().linearVelocity.x);
         }
         // move via forces if movement has been requested
         if (moveRequest) 
@@ -934,7 +955,7 @@ public class PlayerController : MonoBehaviour
 
 
         // debug
-        print(transform.parent);
+        // print(transform.parent);
 
     }
 
